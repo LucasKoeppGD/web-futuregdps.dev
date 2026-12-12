@@ -1,5 +1,13 @@
+
 const GD = "https://gdpsfuture.ps.fhgdps.com/";
-const PAGES = new Set(["getGJLevels21.php", "downloadGJLevel22.php", "getGJSongInfo.php", "getGJDailyLevel.php"]);
+
+const PAGES = new Set([
+  "getGJLevels21.php",
+  "downloadGJLevel22.php",
+  "getGJSongInfo.php",
+  "getGJDailyLevel.php"
+]);
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -7,25 +15,45 @@ const CORS = {
 };
 
 export function OPTIONS() {
-  return new Response(null, { status: 204, headers: CORS });
+  return new Response(null, {
+    status: 204,
+    headers: CORS
+  });
 }
 
 export async function POST(request) {
   const page = new URL(request.url).searchParams.get("page") || "";
-  if (!PAGES.has(page)) return new Response("not allowed", { status: 403, headers: CORS });
+
+  if (!PAGES.has(page)) {
+    return new Response("not allowed", {
+      status: 403,
+      headers: CORS
+    });
+  }
+
   const body = (await request.text()).slice(0, 2000);
+
   let r;
+
   try {
     r = await fetch(GD + page, {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "" },
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": ""
+      },
       body,
     });
   } catch (e) {
-    return new Response("GD server unreachable", { status: 502, headers: CORS });
+    return new Response("GD server unreachable", {
+      status: 502,
+      headers: CORS
+    });
   }
+
   const text = await r.text();
-    if (/^\s*</.test(text)) {
+
+  if (/^\s*</.test(text)) {
     return new Response(text, {
       status: 502,
       headers: {
@@ -33,9 +61,19 @@ export async function POST(request) {
         "Content-Type": "text/plain"
       }
     });
-  }
+    
+  return new Response(text, {
+    status: r.status,
+    headers: {
+      ...CORS,
+      "Content-Type": "text/plain"
+    }
+  });
 }
 
 export function GET() {
-  return new Response("not allowed", { status: 405, headers: CORS });
+  return new Response("not allowed", {
+    status: 405,
+    headers: CORS
+  });
 }
