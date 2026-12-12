@@ -1,4 +1,4 @@
-const GD = "https://www.boomlings.com/database/";
+const GD = "https://gdpsfuture.ps.fhgdps.com/";
 const PAGES = new Set(["getGJLevels21.php", "downloadGJLevel22.php", "getGJSongInfo.php", "getGJDailyLevel.php"]);
 const CORS = {
   "Access-Control-Allow-Origin": "*",
