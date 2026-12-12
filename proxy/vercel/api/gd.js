@@ -25,8 +25,14 @@ export async function POST(request) {
     return new Response("GD server unreachable", { status: 502, headers: CORS });
   }
   const text = await r.text();
-  if (/^\s*</.test(text)) return new Response("blocked by the GD server", { status: 502, headers: CORS });
-  return new Response(text, { status: r.status, headers: { ...CORS, "Content-Type": "text/plain" } });
+  if (/^\s*</.test(text)) {
+    return new Response(text, {
+        status: 502,
+        headers: {
+            ...CORS,
+            "Content-Type": "text/plain"
+        }
+    });
 }
 
 export function GET() {
