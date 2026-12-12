@@ -61,7 +61,8 @@ export async function POST(request) {
         "Content-Type": "text/plain"
       }
     });
-    
+  }
+
   return new Response(text, {
     status: r.status,
     headers: {
@@ -69,11 +70,3 @@ export async function POST(request) {
       "Content-Type": "text/plain"
     }
   });
-}
-
-export function GET() {
-  return new Response("not allowed", {
-    status: 405,
-    headers: CORS
-  });
-}
